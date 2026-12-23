@@ -30,7 +30,7 @@ export const login = async (req: Request, res: Response) => {
             `session-${sessionID}`,
             JSON.stringify({
                 name: user.name,
-                userId: user._id,
+                _Id: user._id,
                 email: user.email,
                 avatar: user.avatar,
             }),
@@ -38,13 +38,34 @@ export const login = async (req: Request, res: Response) => {
             7 * 24 * 60 * 60,
         );
 
-        // TODO: set redis data in cookie
-        
-        res.json({ token: decoded });
+        res.cookie("session", sessionID, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "strict",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+
+        res.status(200).json({ "message": "Login Successfully !!!", user });
     } catch (error: any) {
-        console.error();
+        console.log("Login Error:", error);
         res.status(500).json({
             message: `Login Error ${error}`,
         });
     }
 };
+
+
+export const logout = async (req: Request, res: Response) => {
+    try {
+        const sessionID = req.cookies?.session;
+        await redis.del(`session-${sessionID}`);
+
+        res.clearCookie("session");
+        res.status(200).json({ "message": "Logout Successfully !!" })
+    } catch (error: any) {
+        console.log("Logout Error:", error);
+        res.status(500).json({
+            message: `Logout Error ${error}`,
+        });
+    }
+}

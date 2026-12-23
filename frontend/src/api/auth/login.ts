@@ -8,7 +8,7 @@ export const login = async (token: string) => {
 
         return data;
     } catch (error: any) {
-        console.error(`Login Error ${error}`);
+        console.error("Login Error:", error?.response?.data?.message ?? error);
         return null;
     }
 };
