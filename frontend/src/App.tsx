@@ -10,7 +10,7 @@ const App = () => {
     useEffect(() => {
         const fetch = async () => {
             const data = await me();
-            dispatch(setUserData(data?.data))
+            dispatch(setUserData(data?.data?.user ?? null))
         }
 
         fetch();
