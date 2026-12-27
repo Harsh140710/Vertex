@@ -4,14 +4,14 @@ import redis from "../../../shared/redis/redis";
 
 export const createProject = async (req: Request, res: Response) => {
     try {
-        const userId = req.headers["x-user-id"];
+        const userId = req.get("x-user-id");
 
         if (!userId) return res.status(401).json({ "message": "User Id is Required." })
 
         const { name, description } = req.body;
 
         const project = await Project.create({
-            owner: { userId },
+            owner: userId,
             name,
             description
         });
@@ -28,7 +28,7 @@ export const createProject = async (req: Request, res: Response) => {
 
 export const getProjects = async (req: Request, res: Response) => {
     try {
-        const userId = req.headers["x-user-id"];
+        const userId = req.get("x-user-id");
 
         if (!userId) return res.status(401).json({ "message": "User Id is Required." });
 
@@ -41,7 +41,7 @@ export const getProjects = async (req: Request, res: Response) => {
 
         // If not have in redis find and save them
         const project = await Project.find({
-            owner: { userId }
+            owner: userId
         }).sort({ updatedAt: -1 });
 
         await redis.set(key, JSON.stringify(project));
@@ -76,7 +76,7 @@ export const getProjectsById = async (req: Request, res: Response) => {
 
 export const getStaredProjects = async (req: Request, res: Response) => {
     try {
-        const userId = req.headers["x-user-id"];
+        const userId = req.get("x-user-id");
 
         if (!userId) return res.status(401).json({ "message": "User Id is Required." });
 
@@ -88,7 +88,7 @@ export const getStaredProjects = async (req: Request, res: Response) => {
         }
 
         const project = await Project.find({
-            owner: { userId },
+            owner: userId,
             starred: true
         });
 
@@ -105,7 +105,7 @@ export const getStaredProjects = async (req: Request, res: Response) => {
 
 export const toggleStar = async (req: Request, res: Response) => {
     try {
-        const userId = req.headers["x-user-id"];
+        const userId = req.get("x-user-id");
 
         if (!userId) return res.status(401).json({ "message": "User Id is Required." });
 
@@ -119,6 +119,7 @@ export const toggleStar = async (req: Request, res: Response) => {
 
         const key = `stared-projects-${userId}`;
         await redis.del(key);
+        await redis.del(`projects-${userId}`);
 
         return res.status(200).json(project);
     } catch (error: any) {
@@ -129,7 +130,7 @@ export const toggleStar = async (req: Request, res: Response) => {
 
 export const deleteProject = async (req: Request, res: Response) => {
     try {
-        const userId = req.headers["x-user-id"];
+        const userId = req.get("x-user-id");
 
         if (!userId) return res.status(401).json({ "message": "User Id is Required." });
 

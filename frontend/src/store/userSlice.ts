@@ -11,9 +11,9 @@ const initialState: UserState = {
 const userSlice = createSlice({
     name: "user",
     initialState,
-
+    
     reducers: {
-        setUserData: (state, action: PayloadAction<unknown | null>) => {
+        setUserData: (state, action: PayloadAction<null>) => {
             state.userData = action.payload
         }
     }

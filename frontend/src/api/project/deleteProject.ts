@@ -2,7 +2,7 @@ import { api } from "../../utils/axios";
 
 export const getProjects = async (id: string) => {
     try {
-        const data = await api.delete(`/api/project/${id}`);
+        const data = await api.delete(`/project/${id}`);
 
         return data;
     } catch (error: any) {

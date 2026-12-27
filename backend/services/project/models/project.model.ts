@@ -1,7 +1,7 @@
 import mongoose, { Schema } from "mongoose";
 
 export default interface ProjectModel {
-    owner: object
+    owner: mongoose.Types.ObjectId
     name: string
     description?: string
     starred: boolean

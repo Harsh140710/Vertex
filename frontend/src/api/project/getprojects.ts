@@ -2,7 +2,7 @@ import { api } from "../../utils/axios";
 
 export const getProjects = async () => {
     try {
-        const data = await api.get("/api/project");
+        const data = await api.get("/project");
 
         return data;
     } catch (error: any) {

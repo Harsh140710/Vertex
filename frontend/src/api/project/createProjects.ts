@@ -2,7 +2,7 @@ import { api } from "../../utils/axios";
 
 export const createProject = async (name: string, description: string) => {
     try {
-        const data = await api.post("/api/project", {
+        const data = await api.post("/project", {
             name,
             description
         });
