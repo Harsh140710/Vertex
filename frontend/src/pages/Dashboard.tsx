@@ -201,8 +201,8 @@ const Dashboard = () => {
                             </div>
                         ) : (
                             <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                                {projects.map((p, i) => (
-                                    <ProjectsCard project={p} />
+                                {projects.map((p) => (
+                                    <ProjectsCard key={p._id} project={p} />
                                 ))}
                             </div>
                         )}

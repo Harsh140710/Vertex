@@ -1,6 +1,6 @@
 import { api } from "../../utils/axios";
 
-export const getProjects = async (id: string) => {
+export const deleteProject = async (id: string) => {
     try {
         const data = await api.delete(`/project/${id}`);
 

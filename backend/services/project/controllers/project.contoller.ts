@@ -138,10 +138,11 @@ export const deleteProject = async (req: Request, res: Response) => {
 
         const project = await Project.findByIdAndDelete(id);
 
-        if (!project) return res.status(404).json({ "message": "Project not found." });
+        // Clear both lists first, so a stale entry is removed even when the project is already gone
+        await redis.del(`projects-${userId}`);
+        await redis.del(`stared-projects-${userId}`);
 
-        const key = `projects-${userId}`;
-        await redis.del(key);
+        if (!project) return res.status(404).json({ "message": "Project not found." });
 
         return res.status(200).json(project);
     } catch (error: any) {
