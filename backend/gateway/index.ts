@@ -36,6 +36,7 @@ app.get("/api/me", protect, getCurrentUser);
 
 // Project Route
 app.use("/api/project", protect, proxyWithHeader(process.env.PROJECT_SERVICE!));
+app.use("/api/file", protect, proxyWithHeader(process.env.FILE_SERVICE!));
 
 
 // Health Check Route

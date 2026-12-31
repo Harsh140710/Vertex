@@ -3,6 +3,8 @@ declare namespace NodeJS {
     PORT?: string;
     FRONTEND_URL?: string;
     AUTH_SERVICE?: string;
+    FILE_SERVICE?: string;
+    PROJECT_SERVICE?: string;
     MONGODB_URI?: string;
     REDIS_URL?: string;
     FIREBASE_PRIVATE_KEY?: string;
