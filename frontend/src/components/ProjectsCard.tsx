@@ -1,16 +1,23 @@
 import { motion } from "motion/react";
 import { BiSolidStar, BiStar, BiTrash } from "react-icons/bi";
 import { useDispatch } from "react-redux";
-import { removeProject, starredProject } from "../store/projectSlice";
+import {
+    removeProject,
+    setCurrentProjects,
+    starredProject,
+} from "../store/projectSlice";
 import { toggleStar } from "../api/project/toggleStar";
 import { useState } from "react";
 import { deleteProject } from "../api/project/deleteProject";
+import { useNavigate } from "react-router-dom";
 
 const ProjectsCard = ({ project }: { project: Project }) => {
     const [loadingStar, setLoadingStar] = useState<boolean>(false);
     const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
 
     const dispatch = useDispatch();
+
+    const navigate = useNavigate();
 
     const handleToggleStar = async () => {
         setLoadingStar(true);
@@ -47,14 +54,19 @@ const ProjectsCard = ({ project }: { project: Project }) => {
                     <BiStar size={18} />
                 )}
             </motion.button>
-
-            <h3 className="mb-1.5 truncate pr-6 text-[14px] font-semibold tracking-tight text-zinc-900 dark:text-white">
-                {project.name}
-            </h3>
-            <p className="line-clamp-2 min-h-[2.5em] text-[12.5px] leading-snug text-zinc-500">
-                {project.description || "No Description"}
-            </p>
-
+            <div
+                onClick={() => {
+                    dispatch(setCurrentProjects(project));
+                    navigate(`/project/${project._id}`);
+                }}
+            >
+                <h3 className="mb-1.5 truncate pr-6 text-[14px] font-semibold tracking-tight text-zinc-900 dark:text-white">
+                    {project.name}
+                </h3>
+                <p className="line-clamp-2 min-h-[2.5em] text-[12.5px] leading-snug text-zinc-500">
+                    {project.description || "No Description"}
+                </p>
+            </div>
             <div className="mt-4 flex items-center justify-end border-t border-black/[0.05] pt-3 dark:border-white/[0.06]">
                 {confirmDelete ? (
                     <motion.div

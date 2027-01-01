@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { me } from "./api/auth/me";
 import { useDispatch } from "react-redux";
 import { setUserData } from "./store/userSlice";
+import ProjectPage from "./pages/ProjectPage";
 
 const App = () => {
     const dispatch = useDispatch();
@@ -18,7 +19,8 @@ const App = () => {
 
     return (
         <Routes>
-            <Route path="/dashboard" element={<Dashboard />}></Route>
+            <Route path="/" element={<Dashboard />}></Route>
+            <Route path="/project/:id" element={<ProjectPage />}></Route>
         </Routes>
     );
 };

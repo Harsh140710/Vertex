@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { File } from "../models/files.model";
+import { buildTree } from "../utils/buildTree";
 
 export const creaetRootFolder = async (req: Request, res: Response) => {
     try {
@@ -27,7 +28,7 @@ export const creaetRootFolder = async (req: Request, res: Response) => {
     }
 }
 
-export const creaetFolder = async (req: Request, res: Response) => {
+export const createFolder = async (req: Request, res: Response) => {
     try {
         const { projectId, name, parentId } = req.body;
         const userId = req.get("x-user-id");
@@ -143,5 +144,30 @@ export const getFile = async (req: Request, res: Response) => {
     } catch (error: any) {
         console.log(`Get file error ${error}`);
         res.status(500).json({ "message": `Get File error ${error}` });
+    }
+}
+
+export const getTree = async (req: Request, res: Response) => {
+    try {
+        const { projectId } = req.params;
+        const userId = req.get("x-user-id");
+
+        const files = await File.find({
+            projectId,
+            owner: userId,
+            isDeleted: false
+        }).sort({
+            name: 1,
+            type: -1
+        });
+
+        const tree = await buildTree(files);
+
+        if (!tree) return res.status(404).json({ "message": "Tree not exist." });
+
+        return res.status(201).json(tree);
+    } catch (error: any) {
+        console.log(`Get Tree error ${error}`);
+        res.status(500).json({ "message": `Get Tree error ${error}` });
     }
 }

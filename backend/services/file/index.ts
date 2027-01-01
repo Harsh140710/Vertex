@@ -15,6 +15,9 @@ app.get("/", (_: Request, res: Response) => {
     res.json({ message: "Files Health Check is OK !!!" });
 });
 
+import fileRouter from "./routes/file.route";
+
+app.use("/", fileRouter);
 
 app.listen(PORT, () => {
     ConnectDB();

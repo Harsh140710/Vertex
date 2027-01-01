@@ -28,7 +28,10 @@ const Dashboard = () => {
     const [openModel, setOpenModel] = useState<boolean>(false);
 
     const dispatch = useDispatch();
-    const { userData } = useSelector((state: RootState) => state.user);
+    const { userData } = useSelector(
+        (state: RootState) =>
+            state.user as { userData: { name?: string } | null },
+    );
     const { projects } = useSelector((state: RootState) => state.project);
 
     const handleLogin = async () => {

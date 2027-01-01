@@ -2,10 +2,12 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export interface ProjectState {
     projects: Project[];
+    currentProject: Project | null
 }
 
 const initialState: ProjectState = {
     projects: [],
+    currentProject: null
 };
 
 const projectSlice = createSlice({
@@ -15,6 +17,9 @@ const projectSlice = createSlice({
     reducers: {
         setProjects: (state, action: PayloadAction<Project[]>) => {
             state.projects = action.payload;
+        },
+        setCurrentProjects: (state, action: PayloadAction<Project | null>) => {
+            state.currentProject = action.payload;
         },
         addNewProject: (state, action: PayloadAction<Project>) => {
             state.projects.unshift(action.payload);
@@ -29,5 +34,5 @@ const projectSlice = createSlice({
     },
 });
 
-export const { setProjects, addNewProject, starredProject, removeProject } = projectSlice.actions;
+export const { setProjects, setCurrentProjects, addNewProject, starredProject, removeProject } = projectSlice.actions;
 export default projectSlice.reducer;
